@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Way of Wisdom — A Christian's Guide to Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-pale: #fdf3d0;
+    --deep: #1a0e00;
+    --brown: #3b2005;
+    --cream: #fdf6e3;
+    --parchment: #f5e6c0;
+    --sage: #5a7a5a;
+    --red-accent: #8b1a1a;
+    --blue-accent: #1a3a5a;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Starry background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(26,58,90,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(26,14,0,0.9) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: linear-gradient(180deg, #0a0500 0%, #1a0e00 50%, transparent 100%);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '✦';
+    position: absolute;
+    font-size: 600px;
+    opacity: 0.02;
+    color: var(--gold);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse-slow 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.02; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 0.04; transform: translate(-50%,-50%) scale(1.05); }
+  }
+
+  .hero-cross {
+    font-size: 48px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 20px;
+    animation: glow-cross 3s ease-in-out infinite;
+  }
+
+  @keyframes glow-cross {
+    0%, 100% { text-shadow: 0 0 10px rgba(201,168,76,0.5); }
+    50% { text-shadow: 0 0 30px rgba(201,168,76,0.9), 0 0 60px rgba(201,168,76,0.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4.5vw, 52px);
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    line-height: 1.25;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.4);
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 1.8vw, 15px);
+    color: rgba(201,168,76,0.7);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .hero-verse {
+    max-width: 650px;
+    margin: 0 auto;
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.85;
+    font-size: 18px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  /* Navigation Tabs */
+  .nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,5,0,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    padding: 0 10px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    color: rgba(201,168,76,0.55);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--gold-light); }
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* Sections */
+  .section {
+    display: none;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(18px, 3vw, 30px);
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+
+  .section-intro {
+    color: var(--parchment);
+    opacity: 0.8;
+    font-style: italic;
+    margin-bottom: 40px;
+    font-size: 18px;
+    border-left: 3px solid rgba(201,168,76,0.4);
+    padding-left: 15px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(59,32,5,0.6) 0%, rgba(26,14,0,0.8) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card.do {
+    border-left: 3px solid var(--sage);
+  }
+
+  .card.dont {
+    border-left: 3px solid var(--red-accent);
+  }
+
+  .card-badge {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .do .card-badge { background: rgba(90,122,90,0.3); color: #8ecf8e; border: 1px solid rgba(90,122,90,0.4); }
+  .dont .card-badge { background: rgba(139,26,26,0.3); color: #e07070; border: 1px solid rgba(139,26,26,0.4); }
+
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .card p {
+    font-size: 15px;
+    color: rgba(253,246,227,0.8);
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+
+  .verse-tag {
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(201,168,76,0.75);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 10px;
+    margin-top: 6px;
+  }
+
+  .expanded-content {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    font-size: 14px;
+    color: rgba(253,246,227,0.75);
+    line-height: 1.75;
+  }
+
+  .card.open .expanded-content { display: block; }
+
+  .expand-hint {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(201,168,76,0.4);
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  /* Promise / Consequence Panels */
+  .promise-panel {
+    background: linear-gradient(135deg, rgba(90,122,90,0.1), rgba(26,14,0,0.8));
+    border: 1px solid rgba(90,122,90,0.3);
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+
+  .consequence-panel {
+    background: linear-gradient(135deg, rgba(139,26,26,0.1), rgba(26,14,0,0.8));
+    border: 1px solid rgba(139,26,26,0.3);
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+
+  .panel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .promise-panel .panel-title { color: #8ecf8e; }
+  .consequence-panel .panel-title { color: #e07070; }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* People examples */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .person-card {
+    background: linear-gradient(160deg, rgba(59,32,5,0.5), rgba(26,58,90,0.2));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 22px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .person-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-3px);
+  }
+
+  .person-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .person-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .person-principle {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    color: rgba(201,168,76,0.7);
+    background: rgba(201,168,76,0.08);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .person-desc {
+    font-size: 14px;
+    color: rgba(253,246,227,0.75);
+    line-height: 1.7;
+  }
+
+  /* Big verse callouts */
+  .big-verse {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .big-verse::before, .big-verse::after {
+    content: '❧';
+    display: block;
+    color: rgba(201,168,76,0.3);
+    font-size: 28px;
+    margin: 10px 0;
+  }
+
+  .big-verse blockquote {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: var(--gold-pale);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .big-verse cite {
+    display: block;
+    font-size: 14px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    color: rgba(201,168,76,0.6);
+    margin-top: 16px;
+    font-style: normal;
+  }
+
+  /* Summary Banner */
+  .summary-banner {
+    text-align: center;
+    padding: 50px 30px;
+    background: linear-gradient(135deg, rgba(59,32,5,0.7), rgba(26,14,0,0.95));
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 6px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-banner::before {
+    content: '☩';
+    position: absolute;
+    font-size: 250px;
+    color: rgba(201,168,76,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .summary-banner h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--gold);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .summary-sentence {
+    font-size: clamp(17px, 2vw, 22px);
+    color: var(--cream);
+    font-style: italic;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Section Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 30px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  .divider span {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+
+  /* Overview intro boxes */
+  .intro-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    color: rgba(253,246,227,0.85);
+    line-height: 1.9;
+  }
+
+  .intro-box strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* Accordion for Why section */
+  .accordion-item {
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    margin-bottom: 2px;
+  }
+
+  .accordion-header {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .accordion-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  .accordion-icon {
+    color: var(--gold);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+
+  .accordion-body {
+    display: none;
+    padding: 0 4px 20px;
+    font-size: 15px;
+    color: rgba(253,246,227,0.78);
+    line-height: 1.85;
+  }
+
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(201,168,76,0.35);
+  }
+
+  /* Highlight text */
+  .hl { color: var(--gold-light); font-style: normal; }
+  .hl-green { color: #8ecf8e; }
+  .hl-red { color: #e07070; }
+
+  /* Scroll progress bar */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* Large label headers */
+  .big-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(13px, 2vw, 18px);
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin: 36px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .big-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Hero -->
+<header class="hero">
+  <span class="hero-cross">✝</span>
+  <p class="hero-sub">A Believer's Handbook</p>
+  <h1>The Way of Wisdom</h1>
+  <br>
+  <div class="hero-verse">
+    "Your word is a lamp to my feet and a light to my path." — Psalm 119:105
+  </div>
+</header>
+
+<!-- Nav -->
+<nav class="nav-wrapper">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+    <button class="tab-btn" onclick="showTab('dos')">The Dos ✓</button>
+    <button class="tab-btn" onclick="showTab('donts')">The Don'ts ✗</button>
+    <button class="tab-btn" onclick="showTab('why')">Why Follow?</button>
+    <button class="tab-btn" onclick="showTab('promises')">Promises & Consequences</button>
+    <button class="tab-btn" onclick="showTab('examples')">Blessed Examples</button>
+    <button class="tab-btn" onclick="showTab('summary')">The Core Lesson</button>
+  </div>
+</nav>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section active" id="overview">
+  <h2 class="section-title">What This Guide Is About</h2>
+  <p class="section-intro">"The fear of the LORD is the beginning of wisdom, and knowledge of the Holy One is understanding." — Proverbs 9:10</p>
+
+  <div class="intro-box">
+    This guide draws from <strong>the teachings of Jesus Christ</strong>, the <strong>wisdom of King Solomon</strong>, and the broader <strong>Word of God</strong> to lay out the practical Dos and Don'ts of the Christian life. It is not a list of religion rules — it is a <strong>blueprint for a life that flourishes</strong>, a life that walks in divine favour, peace, and purpose.<br><br>
+    God's instructions are not burdens. They are <em>guardrails on the highway of blessing.</em> Every "Do" is a door to abundance. Every "Don't" is a warning sign that says: <em>danger ahead.</em>
+  </div>
+
+  <div class="big-verse">
+    <blockquote>"Do not merely listen to the word, and so deceive yourselves. Do what it says."</blockquote>
+    <cite>— James 1:22</cite>
+  </div>
+
+  <div class="two-col">
+    <div class="promise-panel">
+      <div class="panel-title">✦ The Two Sources</div>
+      <p style="color:rgba(253,246,227,0.8); font-size:15px; line-height:1.8">
+        <strong class="hl">Jesus</strong> taught through the Sermon on the Mount, the Beatitudes, the Great Commandment, and parables — giving us the <em>spirit</em> of righteous living.<br><br>
+        <strong class="hl">Solomon</strong>, the wisest man who ever lived, wrote Proverbs, Ecclesiastes, and the Song of Songs — giving us <em>practical wisdom</em> for everyday decisions in money, relationships, speech, and character.
+      </p>
+    </div>
+    <div class="promise-panel">
+      <div class="panel-title">✦ How to Use This Guide</div>
+      <p style="color:rgba(253,246,227,0.8); font-size:15px; line-height:1.8">
+        Navigate using the tabs above. <strong class="hl-green">The Dos</strong> are principles to embrace daily. <strong class="hl-red">The Don'ts</strong> are patterns to actively flee. Each principle is backed by Scripture, explained with real-world context, and illustrated with <em>famous people and organizations</em> that have thrived by following these truths.
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"><span>The Three Pillars</span></div>
+
+  <div class="card-grid">
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-badge" style="background:rgba(26,58,90,0.3);color:#80b4e8;border:1px solid rgba(26,58,90,0.4);">Love</div>
+      <h3>Love God & Neighbour</h3>
+      <p>Every commandment hangs on these two. If you truly love, you will naturally do what is right and avoid what is harmful.</p>
+      <div class="verse-tag">"Love the Lord your God with all your heart… Love your neighbour as yourself." — Matt. 22:37–39</div>
+      <div class="expanded-content">
+        This is the <em>master key</em>. Jesus said all the Law and the Prophets hang on these two commands. Solomon echoes this in Proverbs 3:3 — "Let love and faithfulness never leave you." Love is not a feeling alone; it is a daily decision backed by action.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-badge" style="background:rgba(90,122,90,0.3);color:#8ecf8e;border:1px solid rgba(90,122,90,0.4);">Wisdom</div>
+      <h3>Walk in Wisdom</h3>
+      <p>Wisdom is the principal thing. Getting wisdom means making decisions aligned with God's design for your life.</p>
+      <div class="verse-tag">"Wisdom is the principal thing; therefore get wisdom." — Prov. 4:7 (KJV)</div>
+      <div class="expanded-content">
+        Solomon pleaded with his son to pursue wisdom above silver and gold. Wisdom is not mere intelligence — it is <em>knowing what to do with what you know.</em> Jesus modelled this: He asked the right questions, gave the right answers, and acted at the right times.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+    <div class="card" onclick="toggleCard(this)">
+      <div class="card-badge" style="background:rgba(139,100,26,0.3);color:#e0c070;border:1px solid rgba(139,100,26,0.4);">Obedience</div>
+      <h3>Obey God's Word</h3>
+      <p>Obedience is where faith meets action. It is the evidence that our belief is real and not merely intellectual.</p>
+      <div class="verse-tag">"Blessed rather are those who hear the word of God and obey it." — Luke 11:28</div>
+      <div class="expanded-content">
+        Solomon warns that ignoring God's wisdom leads to ruin (Proverbs 1:24–31). Jesus ends the Sermon on the Mount with the parable of two builders: the one who <em>hears and does</em> builds on rock; the one who hears but disobeys builds on sand.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOS ===== -->
+<section class="section" id="dos">
+  <h2 class="section-title">The Dos — Principles to Embrace</h2>
+  <p class="section-intro">These are God's invitations to flourishing. Each "Do" is a divine path marked by promise. Tap any card to learn more.</p>
+
+  <div class="big-label">From Jesus's Teachings</div>
+  <div class="card-grid">
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Love Unconditionally</h3>
+      <p>Love even your enemies. Pray for those who persecute you. Bless, do not curse.</p>
+      <div class="verse-tag">"But I tell you, love your enemies and pray for those who persecute you." — Matt. 5:44</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Unconditional love breaks cycles of bitterness and vengeance. It distinguishes Christians from the world (John 13:35). It opens God's blessings over your life even in hostile environments.<br><br>
+        <strong class="hl">Promise:</strong> "Bless those who curse you… and your reward will be great, and you will be children of the Most High." — Luke 6:28, 35
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Seek God's Kingdom First</h3>
+      <p>Make God and His purposes your top priority above career, wealth, and reputation.</p>
+      <div class="verse-tag">"Seek first his kingdom and his righteousness, and all these things will be given to you as well." — Matt. 6:33</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> When God is first, every other need follows as a by-product. Jesus teaches that worry comes from misplaced priorities. Birds don't sow or reap, yet God feeds them — how much more will He care for you?<br><br>
+        <strong class="hl">Promise:</strong> "All these things" (food, clothing, provision) will be <em>added</em> to you. Not just enough — added in abundance.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Forgive Others</h3>
+      <p>Release bitterness and resentment. Forgive as many times as necessary, from the heart.</p>
+      <div class="verse-tag">"Forgive us our debts, as we also have forgiven our debtors." — Matt. 6:12 | "Seventy-seven times." — Matt. 18:22</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Unforgiveness is a spiritual prison. It blocks answered prayer, leads to torment (Matt. 18:34), and gives the enemy a foothold (Eph. 4:27). Forgiveness is not excusing the wrong — it is releasing yourself from the debt.<br><br>
+        <strong class="hl">Promise:</strong> When you forgive, your own heavenly Father forgives you (Matt. 6:14). Spiritual breakthrough follows genuine forgiveness.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Give Generously & Secretly</h3>
+      <p>Give to those in need without fanfare. Let your giving be before God, not men.</p>
+      <div class="verse-tag">"When you give to the needy, do not let your left hand know what your right hand is doing." — Matt. 6:3</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Generous giving aligns your heart with God's heart. Giving breaks the power of greed and trusts God as your ultimate provider.<br><br>
+        <strong class="hl">Promise:</strong> "Your Father, who sees what is done in secret, will reward you." — Matt. 6:4. Luke 6:38: "Give, and it will be given to you — a good measure, pressed down, shaken together and running over."
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Pray in Faith</h3>
+      <p>Talk to God consistently. Pray in secret. Believe you have received what you ask for.</p>
+      <div class="verse-tag">"Ask and it will be given to you; seek and you will find; knock and the door will be opened." — Matt. 7:7</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Prayer is direct access to God's power and wisdom. It changes circumstances and changes you. Jesus prayed before every major decision — healing, choosing disciples, facing the cross.<br><br>
+        <strong class="hl">Promise:</strong> "Whatever you ask in my name, I will do it, so that the Father may be glorified in the Son." — John 14:13
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Serve Others Humbly</h3>
+      <p>The greatest in God's kingdom is the servant of all. Humble yourself before God and others.</p>
+      <div class="verse-tag">"Whoever wants to become great among you must be your servant." — Matt. 20:26</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Humility and service attract God's grace (James 4:6). Pride always comes before destruction — history proves this repeatedly in empires, companies, and individuals who forgot their source.<br><br>
+        <strong class="hl">Promise:</strong> "Humble yourselves before the Lord, and he will lift you up." — James 4:10
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+
+  <div class="big-label">From Solomon's Wisdom</div>
+  <div class="card-grid">
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Trust God, Not Your Own Understanding</h3>
+      <p>Acknowledge God in every decision — financial, relational, career, and personal.</p>
+      <div class="verse-tag">"Trust in the LORD with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight." — Prov. 3:5–6</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Human reasoning is limited and often corrupted by pride, fear, and incomplete information. God sees the full picture. Submitting to Him means choosing the best GPS over your best guess.<br><br>
+        <strong class="hl">Promise:</strong> He <em>will make your paths straight</em> — your career, family, health, and finances will align when you prioritise His direction.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Guard Your Heart</h3>
+      <p>Be intentional about what you feed your mind — content, friendships, media, and desires.</p>
+      <div class="verse-tag">"Above all else, guard your heart, for everything you do flows from it." — Prov. 4:23</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Every major life outcome begins as a thought. The heart is the source. Corruption there spreads to every area of life — choices, words, relationships, leadership.<br><br>
+        <strong class="hl">Practical:</strong> This includes what you watch, who you spend extended time with, and what you meditate on. Input shapes output.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Choose Friends Wisely</h3>
+      <p>Walk with the wise and grow wise. Your closest circle determines your trajectory.</p>
+      <div class="verse-tag">"Walk with the wise and become wise, for a companion of fools suffers harm." — Prov. 13:20</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> You absorb the beliefs, habits, and standards of those you spend time with. Great leaders, businesspeople, and believers consistently attribute their growth to their intentional community.<br><br>
+        <strong class="hl">Practical:</strong> Seek mentors, accountability partners, and friends who challenge you upward — not those who normalise mediocrity or sin.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Work Diligently</h3>
+      <p>Whatever your hand finds to do, do it with all your might. Excellence is a form of worship.</p>
+      <div class="verse-tag">"Diligent hands will rule, but laziness ends in forced labor." — Prov. 12:24 | "Do you see someone skilled in their work? They will serve before kings." — Prov. 22:29</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> God honours diligence because it reflects His own nature. He works — He created the world in six days. Work is not a curse; sin corrupted work. Redeemed work is an offering to God.<br><br>
+        <strong class="hl">Promise:</strong> The diligent person rises to prominence. Their work brings them before rulers, not merely commoners.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Honour the Lord with Your Wealth</h3>
+      <p>Give God the first portion — tithe, offerings, first-fruits. Make Him your financial partner, not an afterthought.</p>
+      <div class="verse-tag">"Honor the LORD with your wealth, with the firstfruits of all your crops; then your barns will be filled to overflowing." — Prov. 3:9–10</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Tithing and first-fruit giving acknowledges God as the source of all provision. It breaks the spirit of mammon (greed). Malachi 3:10 records God's rare invitation: "Test me in this."<br><br>
+        <strong class="hl">Promise:</strong> Barns overflowing. Storehouses full. A blessing so large there is not room enough to receive it (Mal. 3:10).
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card do" onclick="toggleCard(this)">
+      <div class="card-badge">Do</div>
+      <h3>Speak Life & Truth</h3>
+      <p>Let your words bring healing, encouragement, and truth. Control your tongue; it has enormous power.</p>
+      <div class="verse-tag">"The tongue has the power of life and death, and those who love it will eat its fruit." — Prov. 18:21</div>
+      <div class="expanded-content">
+        <strong class="hl">Why:</strong> Words shape realities. Jesus said you will give account for every idle word (Matt. 12:36). Positive, truthful, God-aligned speech builds relationships, opens doors, and establishes your reputation.<br><br>
+        <strong class="hl">Promise:</strong> "From the fruit of their lips people are filled with good things, and the work of their hands brings them reward." — Prov. 12:14
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== DONTS ===== -->
+<section class="section" id="donts">
+  <h2 class="section-title">The Don'ts — Patterns to Flee</h2>
+  <p class="section-intro">These are God's guardrails — warnings from One who loves you too much to let you walk into destruction in silence. Tap any card to learn more.</p>
+
+  <div class="big-label">From Jesus's Warnings</div>
+  <div class="card-grid">
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Worship Money (Mammon)</h3>
+      <p>Do not let wealth become your master. The love of money corrupts character and steals eternal perspective.</p>
+      <div class="verse-tag">"You cannot serve both God and money." — Matt. 6:24 | "What good is it for someone to gain the whole world, yet forfeit their soul?" — Mark 8:36</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> The rich young ruler walked away from eternal life because his wealth owned him (Matt. 19:22). History is littered with wealthy people who died empty and bankrupt in soul.<br><br>
+        <strong class="hl">Note:</strong> This is not about having money — it is about money <em>having you</em>. Abraham, Solomon, and Job were wealthy men who honoured God.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Judge Hypocritically</h3>
+      <p>Do not condemn others for sins you yourself commit. Examine yourself first.</p>
+      <div class="verse-tag">"Do not judge, or you too will be judged… first take the plank out of your own eye." — Matt. 7:1, 5</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> The same standard you apply to others will be applied to you. Hypocritical judgment destroys credibility, relationships, and spiritual authority.<br><br>
+        <strong class="hl">Clarification:</strong> Jesus does not forbid discernment or righteous correction — only the spirit of condemnation rooted in self-righteousness and double standards.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Worry & Live in Anxiety</h3>
+      <p>Worry is an act of distrust in God's provision. It robs your peace and saps your strength.</p>
+      <div class="verse-tag">"Do not worry about your life… Can any one of you by worrying add a single hour to your life?" — Matt. 6:25, 27</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Chronic worry leads to physical sickness, poor decision-making, broken relationships, and a life of fear rather than faith. It magnifies problems beyond their reality.<br><br>
+        <strong class="hl">Alternative:</strong> "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God." — Phil. 4:6
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Practice Hypocrisy</h3>
+      <p>Do not perform religion for the praise of people. God sees through performance into motive.</p>
+      <div class="verse-tag">"Everything they do is done for people to see… they love the place of honor at banquets." — Matt. 23:5–6</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Hypocrisy is one of the harshest things Jesus condemned. It destroys integrity, drives people away from God, and ultimately collapses — no one can sustain a false identity forever.<br><br>
+        <strong class="hl">Alternative:</strong> Walk in authenticity. Your private life should match your public confession.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Harden Your Heart</h3>
+      <p>Do not ignore the promptings of the Holy Spirit. A hardened heart cannot receive God's blessings.</p>
+      <div class="verse-tag">"Today, if you hear his voice, do not harden your hearts." — Heb. 3:7–8 (quoting Psalm 95)</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Pharaoh hardened his heart repeatedly — and eventually God confirmed what Pharaoh had chosen. A hard heart leads to blindness (Matt. 13:15) and separation from God's purposes.<br><br>
+        <strong class="hl">Warning:</strong> Prolonged disobedience sears the conscience (1 Tim. 4:2), making it harder and harder to respond to truth.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+
+  <div class="big-label">From Solomon's Warnings</div>
+  <div class="card-grid">
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Be Proud & Arrogant</h3>
+      <p>Pride blinds you to truth, isolates you from wise counsel, and sets you up for a devastating fall.</p>
+      <div class="verse-tag">"Pride goes before destruction, a haughty spirit before a fall." — Prov. 16:18</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> King Saul's pride cost him his throne. Nebuchadnezzar's pride cost him his sanity. Haman's pride cost him his life. Pride is the root sin that caused Lucifer's fall.<br><br>
+        <strong class="hl">Alternative:</strong> "Before honor comes humility." — Prov. 15:33. Honour that comes through humility is lasting; honour taken by pride is temporary.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Keep Bad Company</h3>
+      <p>Evil company corrupts good character. Distance yourself from those who pull you away from God's purposes.</p>
+      <div class="verse-tag">"Do not be misled: 'Bad company corrupts good character.'" — 1 Cor. 15:33 | "Blessed is the one who does not walk in step with the wicked." — Psalm 1:1</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Solomon warns in Proverbs 1 that companions who entice you into quick gain and violence will share in their own destruction. Samson's association with Delilah cost him his anointing, his eyes, and ultimately his life.<br><br>
+        <strong class="hl">Key:</strong> Love all people — but not all people belong in your inner circle.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Be Lazy or Slothful</h3>
+      <p>Laziness is the silent destroyer of destiny. It wastes potential and invites poverty of every kind.</p>
+      <div class="verse-tag">"A little sleep, a little slumber, a little folding of the hands to rest — and poverty will come on you like a thief." — Prov. 6:10–11</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> The slothful person desires much but achieves nothing (Prov. 13:4). Solomon even points to the ant as a model — a creature with no boss or supervisor who still prepares diligently for the future.<br><br>
+        <strong class="hl">Spiritual angle:</strong> Laziness is also spiritual — neglecting prayer, Scripture, and community leads to spiritual poverty and vulnerability to temptation.
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Be Sexually Immoral</h3>
+      <p>Sexual sin destroys physical health, emotional bonds, family stability, and spiritual vitality.</p>
+      <div class="verse-tag">"Flee from sexual immorality. All other sins a person commits are outside the body, but whoever sins sexually, sins against their own body." — 1 Cor. 6:18</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Solomon's own downfall was driven by his 700 wives and 300 concubines who turned his heart to foreign gods (1 Kings 11:3–4). David's adultery with Bathsheba triggered murder, family violence, and decades of sorrow despite his eventual forgiveness.<br><br>
+        <strong class="hl">Alternative:</strong> Honour God with your body. Guard your eyes. Flee tempting situations (as Joseph fled from Potiphar's wife).
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Use Dishonest Scales</h3>
+      <p>Do not cheat, lie, or use deceptive practices in business, relationships, or any dealings.</p>
+      <div class="verse-tag">"Dishonest scales are an abomination to the LORD, but a just weight is his delight." — Prov. 11:1</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Dishonesty may produce short-term gains but it always unravels. The ill-gotten gains do not last (Prov. 13:11). Trust, once broken, is nearly impossible to rebuild — in business, marriage, or ministry.<br><br>
+        <strong class="hl">Promise:</strong> "Honest dealings make God happy." The person of integrity may advance slowly but they advance <em>permanently.</em>
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+    <div class="card dont" onclick="toggleCard(this)">
+      <div class="card-badge">Don't</div>
+      <h3>Do Not Be Quick-Tempered</h3>
+      <p>Uncontrolled anger opens the door to sin, damaged relationships, and foolish decisions.</p>
+      <div class="verse-tag">"A fool gives full vent to his anger, but a wise man keeps himself under control." — Prov. 29:11 | "A hot-tempered person stirs up conflict." — Prov. 15:18</div>
+      <div class="expanded-content">
+        <strong class="hl-red">Consequence:</strong> Moses struck the rock in anger instead of speaking to it — and lost his right to enter the Promised Land (Num. 20:10–12). Anger disconnects you from wisdom in the moment you need it most.<br><br>
+        <strong class="hl">Alternative:</strong> "Be quick to listen, slow to speak and slow to become angry." — James 1:19
+      </div>
+      <div class="expand-hint">tap to expand</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="section" id="why">
+  <h2 class="section-title">Why Follow These Principles?</h2>
+  <p class="section-intro">God's Word is not a rulebook from a distant authority. It is a love letter from a Father who knows how you are designed and wants you to thrive.</p>
+
+  <div class="big-verse">
+    <blockquote>"I have come that they may have life, and have it to the full."</blockquote>
+    <cite>— John 10:10 (Jesus)</cite>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">1. Because God Designed the Rules — He Knows How You Work</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      When you buy a complex machine, you read the manufacturer's manual. God is the Manufacturer of humanity. His Word is the manual. Every "Do" and "Don't" is rooted in deep knowledge of how human beings flourish or break down. <em>Sexual purity protects emotional wholeness. Honesty builds trust. Generosity fights fear. Forgiveness heals the body.</em> Science increasingly confirms what the Bible has always taught. Solomon says: "There is a way that appears to be right, but in the end it leads to death." — Prov. 14:12. God's way looks difficult from outside but leads to life. The world's way looks easy but ends in destruction.
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">2. Because Obedience is an Act of Love, Not Slavery</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      Jesus said: "If you love me, keep my commands." — John 14:15. This is not a threat — it is the logic of relationship. When you love someone deeply, you naturally want to align with what they value and ask. Obedience to God is not a burden for someone who loves God; it becomes <em>delight.</em> Psalm 1 describes the blessed man as one whose "delight is in the law of the LORD." The more you know God, the more you want to walk in His ways — not to earn favour, but as an expression of love and gratitude.
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">3. Because Your Choices Have Consequences That Outlast You</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      Solomon observed the long arc of human lives and wrote it down for generations. "Do not be deceived: God cannot be mocked. A man reaps what he sows." — Gal. 6:7. Every seed you plant today will become a harvest — for better or worse. Your integrity today shapes your children's tomorrow. Your financial habits today determine your family's stability for decades. Your moral choices today either build or demolish your legacy. The stakes of these Dos and Don'ts are not merely personal — they are generational.
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">4. Because the Alternative Has Already Proven Its Fruit</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      Solomon himself is the greatest cautionary tale. He started as the wisest king in history — chosen by God, given wealth, honour, and wisdom beyond measure. But he compromised God's "Don'ts" — he accumulated wives who drew his heart to idols, he tolerated injustice later in life, and he allowed luxury to dull his dependency on God. By Ecclesiastes, he concludes with profound emptiness: "Vanity of vanities, all is vanity." (Eccl. 1:2). The world's way — pursuing pleasure, accumulating wealth, living for self — ends in the same verdict. But following God's way? "Now all has been heard; here is the conclusion of the matter: Fear God and keep his commandments, for this is the duty of all mankind." — Eccl. 12:13.
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">5. Because Your Life Is a Testimony to Others</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      Jesus said: "Let your light shine before others, that they may see your good deeds and glorify your Father in heaven." — Matt. 5:16. Your obedience is not just about you. It is a living demonstration to your family, colleagues, community, and the world that God's way works. Every Christian who follows these principles with consistency becomes proof that the Gospel is real and transformative — not just theoretical. Your life is a sermon. How you do business, treat your spouse, handle failure, and respond to enemies either draws people toward God or pushes them away.
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-title">6. Because the Eternal Weight of Glory Is at Stake</span>
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      Jesus repeatedly connected present obedience to eternal reward. "Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things." — Matt. 25:23. Our lives here are a preparation for eternity. The Dos and Don'ts are not just about earthly success — they are about becoming the kind of person fit for God's eternal kingdom. Paul writes: "I consider that our present sufferings are not worth comparing with the glory that will be revealed in us." — Rom. 8:18. The cost of obedience now is nothing compared to the weight of glory ahead.
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== PROMISES & CONSEQUENCES ===== -->
+<section class="section" id="promises">
+  <h2 class="section-title">Promises & Consequences</h2>
+  <p class="section-intro">God is not silent about what obedience and disobedience produce. These are not threats — they are realities written into the fabric of creation by the One who made it.</p>
+
+  <div class="big-label">Promises for Obedience</div>
+
+  <div class="promise-panel">
+    <div class="panel-title">✦ Prosperity & Provision</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "Blessed is the man who does not walk in step with the wicked… whatever they do prospers." — Ps. 1:1, 3<br>
+      "Keep this Book of the Law always on your lips; meditate on it day and night… then you will be prosperous and successful." — Josh. 1:8<br><br>
+      <em>Obedience produces sustainable prosperity — not a lottery win, but a deep-rooted tree by streams of water that bears fruit in every season.</em>
+    </p>
+  </div>
+
+  <div class="promise-panel">
+    <div class="panel-title">✦ Long Life & Health</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "Honor your father and your mother… so that you may live long in the land." — Exod. 20:12<br>
+      "My son, do not forget my teaching… for they will prolong your life many years and bring you peace and prosperity." — Prov. 3:1–2<br><br>
+      <em>Obedience to God's principles — reduced stress, sexual purity, healthy boundaries, honest living — is scientifically linked to longer, healthier lives. God wired these principles into biology itself.</em>
+    </p>
+  </div>
+
+  <div class="promise-panel">
+    <div class="panel-title">✦ Peace Beyond Understanding</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "You will keep in perfect peace those whose minds are steadfast, because they trust in you." — Isa. 26:3<br>
+      "The peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus." — Phil. 4:7<br><br>
+      <em>Not the absence of problems — but a supernatural calm in the middle of the storm. The world cannot give or take this peace.</em>
+    </p>
+  </div>
+
+  <div class="promise-panel">
+    <div class="panel-title">✦ Divine Favour & Promotion</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "Commit to the LORD whatever you do, and he will establish your plans." — Prov. 16:3<br>
+      "For whoever finds me [wisdom] finds life and receives favor from the LORD." — Prov. 8:35<br><br>
+      <em>Favour is God opening doors that no human can open and closing doors no human can close. It means the right people find you, the right opportunities appear, and the right timing unfolds — without manipulation or striving.</em>
+    </p>
+  </div>
+
+  <div class="promise-panel">
+    <div class="panel-title">✦ Answered Prayers</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "If you remain in me and my words remain in you, ask whatever you wish, and it will be done for you." — John 15:7<br>
+      "The eyes of the LORD are on the righteous and his ears are attentive to their cry." — Ps. 34:15<br><br>
+      <em>Obedience does not earn God's favour — but it creates the environment where He can freely act on your behalf.</em>
+    </p>
+  </div>
+
+  <div class="big-label">Consequences of Disobedience</div>
+
+  <div class="consequence-panel">
+    <div class="panel-title">✗ Destruction & Loss</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "Pride goes before destruction, a haughty spirit before a fall." — Prov. 16:18<br>
+      "But the way of the wicked leads them astray." — Prov. 12:26<br><br>
+      <em>Pride-driven leaders lose their empires. Dishonest businesses collapse. Marriages built on deception eventually disintegrate. The harvest of bad seeds is not immediate — but it is certain.</em>
+    </p>
+  </div>
+
+  <div class="consequence-panel">
+    <div class="panel-title">✗ Spiritual Blindness</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "The god of this age has blinded the minds of unbelievers." — 2 Cor. 4:4<br>
+      "Though seeing, they do not see; though hearing, they do not hear or understand." — Matt. 13:13<br><br>
+      <em>Persistent disobedience dims your ability to discern truth. You begin to call good evil and evil good (Isa. 5:20). This is perhaps the most dangerous consequence — losing the ability to even recognise you are lost.</em>
+    </p>
+  </div>
+
+  <div class="consequence-panel">
+    <div class="panel-title">✗ Broken Relationships & Isolation</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "A man of many companions may come to ruin, but there is a friend who sticks closer than a brother." — Prov. 18:24<br>
+      "Do not be deceived: Bad company corrupts good character." — 1 Cor. 15:33<br><br>
+      <em>Sin fractures community. Dishonesty destroys trust. Pride breaks marriages. Anger drives away friends. The fruit of disobedience is often profound loneliness and a trail of burned relationships.</em>
+    </p>
+  </div>
+
+  <div class="consequence-panel">
+    <div class="panel-title">✗ Missed Destiny & Wasted Potential</div>
+    <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.8">
+      "My people are destroyed from lack of knowledge." — Hos. 4:6<br>
+      "Because they hated knowledge and did not choose to fear the LORD… they will eat the fruit of their ways." — Prov. 1:29–31<br><br>
+      <em>The saddest epitaph in the world is not "He failed" — it is "He never tried" or "He never became what he was meant to be." Disobedience to God's Word means living far below your God-given design and calling.</em>
+    </p>
+  </div>
+
+</section>
+
+<!-- ===== EXAMPLES ===== -->
+<section class="section" id="examples">
+  <h2 class="section-title">Blessed Examples — People Who Lived It Out</h2>
+  <p class="section-intro">These are real, famous, and influential people and organisations whose documented beliefs and practices align with Biblical principles — and whose extraordinary success bears witness to those principles.</p>
+
+  <div class="big-label">Biblical Figures — The Original Examples</div>
+  <div class="people-grid" style="margin-bottom:36px">
+    <div class="person-card">
+      <span class="person-icon">👑</span>
+      <div class="person-name">King Solomon</div>
+      <div class="person-principle">Wisdom • Diligence • Worship</div>
+      <div class="person-desc">When God offered him anything, Solomon asked for wisdom, not wealth. God gave him both — along with unmatched peace, fame, and a kingdom at its greatest extent. His architecture, writings, and trade networks made Israel the envy of the known world. <em>When he followed God's principles, no one equalled his success.</em></div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🌾</span>
+      <div class="person-name">Joseph</div>
+      <div class="person-principle">Integrity • Forgiveness • Faithfulness</div>
+      <div class="person-desc">Sold into slavery by his brothers, falsely imprisoned — yet Joseph maintained integrity, forgave extravagantly, and remained faithful in every role. He rose from prison to become second only to Pharaoh in Egypt, saving millions from famine. His life is a masterclass in how God's principles triumph over every adversity.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🛡️</span>
+      <div class="person-name">Daniel</div>
+      <div class="person-principle">Prayer • Purity • Courage</div>
+      <div class="person-desc">In a hostile foreign empire, Daniel refused to compromise his prayer life and dietary principles. He was promoted three times, survived the lions' den, and outlasted four kings. His distinction: "an excellent spirit was in him" — because he would not defile himself. God's protection covered a man who refused to hide his faith.</div>
+    </div>
+  </div>
+
+  <div class="big-label">Modern Individuals</div>
+  <div class="people-grid" style="margin-bottom:36px">
+    <div class="person-card">
+      <span class="person-icon">💼</span>
+      <div class="person-name">Dave Ramsey</div>
+      <div class="person-principle">Financial Stewardship • Honesty • Diligence</div>
+      <div class="person-desc">Built a billion-dollar financial education empire on biblical money principles: avoid debt, live below your means, give generously. He openly credits Proverbs and the Bible as the foundation of his "Financial Peace" system. Millions of families have escaped debt through his explicitly Scripture-rooted programme.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🎵</span>
+      <div class="person-name">Nick Vujicic</div>
+      <div class="person-principle">Faith • Servanthood • Gratitude</div>
+      <div class="person-desc">Born without arms or legs, Nick chose faith over despair. By embracing the Biblical principle of serving others and sharing hope, he became a world-renowned motivational speaker who has addressed millions across 60+ countries. His organisation Life Without Limbs has reached over 850 million people.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">📚</span>
+      <div class="person-name">C.S. Lewis</div>
+      <div class="person-principle">Truth • Wisdom • Intellectual Integrity</div>
+      <div class="person-desc">Once an atheist, Lewis followed evidence to faith and then committed his brilliant mind to defending and explaining Christianity. By prioritising truth over popularity and wisdom over cleverness, he produced timeless works like <em>Mere Christianity</em> and <em>The Chronicles of Narnia</em> that continue to reshape millions of lives decades after his death.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🏆</span>
+      <div class="person-name">Tim Tebow</div>
+      <div class="person-principle">Servanthood • Integrity • Public Faith</div>
+      <div class="person-desc">Throughout his sports career, Tebow publicly embodied Christian principles — choosing purity, avoiding the party lifestyle, giving generously, and using his platform to serve the least. His Tim Tebow Foundation has raised tens of millions for orphan care, human trafficking rescue, and disability support, demonstrating that principled living creates far greater impact than strategic compromise.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🌍</span>
+      <div class="person-name">Billy Graham</div>
+      <div class="person-principle">Integrity • Humility • Faithfulness</div>
+      <div class="person-desc">Billy Graham maintained a spotless personal reputation over seven decades of ministry — he never handled money personally, never met alone with a woman who was not his wife, and refused political entanglements. This extraordinary integrity is why he was trusted by 12 US presidents and preached to more people in person than anyone in history. His principles protected him where countless others fell.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">✊</span>
+      <div class="person-name">Martin Luther King Jr.</div>
+      <div class="person-principle">Love Enemies • Justice • Forgiveness</div>
+      <div class="person-desc">Dr. King built the Civil Rights Movement explicitly on Jesus's teachings — love your enemy, non-violent resistance, and the inherent dignity of all people made in God's image. Despite facing bombs, imprisonment, and constant death threats, he maintained a posture of love, not hatred. His moral authority ultimately dismantled a deeply entrenched system of injustice.</div>
+    </div>
+  </div>
+
+  <div class="big-label">Companies & Organisations</div>
+  <div class="people-grid">
+    <div class="person-card">
+      <span class="person-icon">🐔</span>
+      <div class="person-name">Chick-fil-A</div>
+      <div class="person-principle">Rest • Service • Integrity</div>
+      <div class="person-desc">Founded on the principle of honouring the Sabbath, Chick-fil-A has been closed every Sunday since 1946. Despite being closed one full day per week — something every business analyst called a competitive disadvantage — Chick-fil-A is now the highest revenue-per-unit fast food chain in the US, surpassing McDonald's. Their service culture is modelled on treating customers as guests, rooted in a Biblical view of human dignity.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🛠️</span>
+      <div class="person-name">Hobby Lobby</div>
+      <div class="person-principle">Faith • Stewardship • Generosity</div>
+      <div class="person-desc">The Green family built Hobby Lobby on explicit Biblical principles — closed Sundays, paying above-minimum wages as an act of generosity, and tithing a percentage of profits to Christian ministries. They risked their entire company in a US Supreme Court case to preserve their religious values. Today it is a $7 billion arts-and-crafts retail empire with over 900 stores.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🏗️</span>
+      <div class="person-name">ServiceMaster</div>
+      <div class="person-principle">Excellence as Worship • Dignity of Work</div>
+      <div class="person-desc">Founded with the stated corporate objective "to honour God in all we do," ServiceMaster became a Fortune 500 company. Their founders believed that every job — even cleaning a hospital floor — was an act of worship to God and a service to human dignity. This theology of work produced a culture of excellence that made them one of the most respected service companies in the world.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">📖</span>
+      <div class="person-name">Gideons International</div>
+      <div class="person-principle">Generosity • Mission • Faithfulness</div>
+      <div class="person-desc">Founded by two travelling salesmen who committed to placing Bibles in hotel rooms around the world, the Gideons have distributed over 2 billion Bibles in 200 countries. No celebrity spokespeople, no massive marketing budgets — just consistent, faithful obedience to a calling. They are proof that radical generosity multiplied over time changes the world.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">💊</span>
+      <div class="person-name">Johnson & Johnson (Founding Era)</div>
+      <div class="person-principle">Ethics • Integrity • Responsibility</div>
+      <div class="person-desc">The J&J Credo, written in 1943, explicitly placed responsibility to God and humanity above shareholders. During the 1982 Tylenol poisoning crisis, they recalled 31 million bottles at enormous cost — guided by the Credo's principle that their first responsibility was to those who use their products. This integrity decision, rooted in Judeo-Christian business ethics, saved the company and set the global standard for corporate crisis response.</div>
+    </div>
+    <div class="person-card">
+      <span class="person-icon">🎓</span>
+      <div class="person-name">Harvard, Yale & Princeton (Founded)</div>
+      <div class="person-principle">Wisdom • Fear of God • Scholarship</div>
+      <div class="person-desc">Harvard's original motto was "Veritas Christo et Ecclesiae" — Truth for Christ and the Church. Yale's seal reads "Lux et Veritas" — Light and Truth. Princeton was founded to train ministers. All three were established on the conviction that true education begins with the fear of God (Prov. 1:7). For their first two centuries, they produced graduates who shaped nations — when they were grounded in Biblical wisdom.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SUMMARY ===== -->
+<section class="section" id="summary">
+  <h2 class="section-title">The Core Lesson</h2>
+  <p class="section-intro">"Now all has been heard; here is the conclusion of the matter: Fear God and keep his commandments, for this is the duty of all mankind." — Ecclesiastes 12:13</p>
+
+  <div class="summary-banner">
+    <h2>The One Sentence That Captures It All</h2>
+    <p class="summary-sentence">
+      "When you humbly love God above all else, trust His Word enough to obey it, treat others with the same grace He has shown you, and do your work as an act of worship — you step into the life He designed you for: a life of wholeness, favour, lasting fruit, and the unshakeable peace that the world cannot give and cannot take away."
+    </p>
+  </div>
+
+  <div class="divider"><span>Final Reflection</span></div>
+
+  <div class="two-col">
+    <div class="promise-panel">
+      <div class="panel-title">✦ The Wise Builder</div>
+      <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.85">
+        Jesus ends the Sermon on the Mount with the parable of two builders. One built on rock (hearing and doing God's Word). One built on sand (hearing but not doing). When the storm came — and Jesus said "when," not "if" — the difference was not the storm. It was the <em>foundation.</em><br><br>
+        Every person faces storms: financial, relational, physical, emotional. The Dos and Don'ts in this guide are the bricks and mortar of the rock foundation. Start building today. Your future self — and your family — will thank you.
+      </p>
+    </div>
+    <div class="promise-panel">
+      <div class="panel-title">✦ It Is Never Too Late</div>
+      <p style="color:rgba(253,246,227,0.82); font-size:15px; line-height:1.85">
+        Solomon wrote Ecclesiastes <em>after</em> his failures — and God still used it as Scripture. David sinned terribly — and is still called a man after God's own heart. Peter denied Jesus three times — and became the rock upon which the Church was built. <br><br>
+        Wherever you are today, <em>this is your invitation.</em> "Return to me," declares the LORD Almighty, "and I will return to you." — Zechariah 1:3. The principles in this guide are not gatekeeping requirements for perfect people — they are the path God lights for anyone willing to walk.
+      </p>
+    </div>
+  </div>
+
+  <div class="big-verse">
+    <blockquote>"Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take — but whose delight is in the law of the LORD, and who meditates on his law day and night. That person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither — whatever they do prospers."</blockquote>
+    <cite>— Psalm 1:1–3</cite>
+  </div>
+
+  <div style="text-align:center; margin-top: 20px; padding: 30px;">
+    <div style="font-family:'Cinzel Decorative',serif; font-size:28px; color:var(--gold); margin-bottom:10px;">✝</div>
+    <div style="font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px; color:rgba(201,168,76,0.5); text-transform:uppercase;">Soli Deo Gloria — To God Alone Be the Glory</div>
+  </div>
+</section>
+
+<footer>
+  ✦ &nbsp; All Scripture references from the NIV and KJV &nbsp; ✦ &nbsp; Built for the glory of God &nbsp; ✦
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCard(card) {
+    card.classList.toggle('open');
+    const hint = card.querySelector('.expand-hint');
+    if (hint) hint.textContent = card.classList.contains('open') ? 'tap to collapse' : 'tap to expand';
+  }
+
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+</script>
+</body>
+</html>
